@@ -1,4 +1,3 @@
-
 package com.example.chessmod.command;
 
 import com.example.chessmod.engine.Color;
@@ -116,7 +115,7 @@ public final class ChessCommand {
         if (MatchManager.isPlaying(target.getUUID())) {
             return fail(
                     context,
-                    target.getGameProfile().getName()
+                    target.getName().getString()
                             + " e' gia' in partita."
             );
         }
@@ -129,7 +128,7 @@ public final class ChessCommand {
         context.getSource().sendSuccess(
                 () -> info(
                         "Sfida inviata a "
-                                + target.getGameProfile().getName()
+                                + target.getName().getString()
                                 + "."
                 ),
                 false
@@ -137,7 +136,7 @@ public final class ChessCommand {
 
         target.sendSystemMessage(
                 info(
-                        self.getGameProfile().getName()
+                        self.getName().getString()
                                 + " ti sfida a scacchi. "
                                 + "Usa /chess accept oppure /chess decline."
                 )
@@ -197,16 +196,16 @@ public final class ChessCommand {
         if (challengerIsWhite) {
             match = new ChessMatch(
                     challengerId,
-                    challenger.getGameProfile().getName(),
+                    challenger.getName().getString(),
                     self.getUUID(),
-                    self.getGameProfile().getName()
+                    self.getName().getString()
             );
         } else {
             match = new ChessMatch(
                     self.getUUID(),
-                    self.getGameProfile().getName(),
+                    self.getName().getString(),
                     challengerId,
-                    challenger.getGameProfile().getName()
+                    challenger.getName().getString()
             );
         }
 
@@ -256,7 +255,7 @@ public final class ChessCommand {
         if (challenger != null) {
             challenger.sendSystemMessage(
                     info(
-                            self.getGameProfile().getName()
+                            self.getName().getString()
                                     + " ha rifiutato la sfida."
                     )
             );
@@ -466,7 +465,7 @@ public final class ChessCommand {
                 server,
                 match,
                 info(
-                        self.getGameProfile().getName()
+                        self.getName().getString()
                                 + " propone la patta. "
                                 + "L'avversario puo' accettare con /chess draw."
                 )
@@ -503,7 +502,7 @@ public final class ChessCommand {
                 server,
                 match,
                 highlight(
-                        self.getGameProfile().getName()
+                        self.getName().getString()
                                 + " abbandona. "
                                 + match.game().resultText()
                                 + "."
