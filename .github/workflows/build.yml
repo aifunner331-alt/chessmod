@@ -9,30 +9,49 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java 25
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
 
-      -      - name: Test engine
+      - name: Check project files
         run: |
+          echo "Cartella corrente:"
+          pwd
+
+          echo "File nella root:"
+          ls -la
+
           echo "File Java trovati:"
           find src/main/java -name "*.java" -print
+
+          echo "File Gradle:"
+          ls -la settings.gradle build.gradle gradle.properties || true
+
+      - name: Test chess engine
+        run: |
           mkdir -p out
           javac -d out $(find src/main/java/com/example/chessmod/engine -name "*.java")
+
           echo "Classi compilate:"
           find out -name "*.class" -print
+
           java -cp out com.example.chessmod.engine.EngineSelfTest
-      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
 
       - name: Build mod
-        run: gradle build
+        run: gradle build --stacktrace
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
         with:
           name: chessmod-jar
           path: build/libs/*.jar
