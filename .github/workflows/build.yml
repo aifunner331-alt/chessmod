@@ -48,7 +48,15 @@ jobs:
           gradle-version: '9.2.1'
 
       - name: Build mod
-        run: gradle build --stacktrace
+        run: |
+          set -o pipefail
+          gradle build --no-daemon --console=plain --warning-mode=all 2>&1 | tee build.log
+
+      - name: Show build error
+        if: failure()
+        run: |
+          echo "ERRORE PRINCIPALE:"
+          grep -n -B 10 -A 35 -E "FAILURE:|What went wrong|Execution failed|Could not|error:|cannot find symbol|package .* does not exist|Plugin .* was not found" build.log | head -n 300 || true
 
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
