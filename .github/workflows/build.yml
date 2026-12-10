@@ -16,12 +16,15 @@ jobs:
           distribution: temurin
           java-version: '25'
 
-      - name: Test engine
+      -      - name: Test engine
         run: |
+          echo "File Java trovati:"
+          find src/main/java -name "*.java" -print
           mkdir -p out
-          javac -d out src/main/java/com/example/chessmod/engine/*.java
+          javac -d out $(find src/main/java/com/example/chessmod/engine -name "*.java")
+          echo "Classi compilate:"
+          find out -name "*.class" -print
           java -cp out com.example.chessmod.engine.EngineSelfTest
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
